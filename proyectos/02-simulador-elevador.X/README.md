@@ -1,7 +1,7 @@
 <div align="center" style="background-color: #1e1e1e; padding: 20px; border-radius: 8px; border: 1px solid #333;">
   <kbd>Microprocesadores</kbd>
   <h1 style="color: #00ff66; font-family: monospace; margin-top: 10px;">SIMULADOR DE ELEVADOR</h1>
-  <p style="color: #888; font-family: monospace;">Práctica Final</p>
+  <p style="color: #888; font-family: monospace;">Proyecto final</p>
 </div>
 
 ## Objetivo Principal
@@ -22,7 +22,7 @@ Diseñar, programar e implementar un sistema embebido que simule el funcionamien
 
 ## Resultados
 
-Durante el desarrollo de esta práctica final, se integraron con éxito múltiples periféricos de entrada y salida para lograr una simulación interactiva y en tiempo real.
+Durante el desarrollo de este proyecto final, se integraron con éxito múltiples periféricos de entrada y salida para lograr una simulación interactiva y en tiempo real.
 
 ### Actividad de Clase: Simulación Completa del Elevador
 Se desarrolló una lógica de control capaz de interpretar las pulsaciones de las teclas como solicitudes de destino. El sistema procesa de forma secuencial los estados de movimiento (subiendo, bajando o detenido) y actualiza de manera dinámica la interfaz de usuario en el LCD.

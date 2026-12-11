@@ -9,8 +9,8 @@
 // CONFIGURACI N DE BITS DE CONFIGURACI N (FUSES)
 //=============================================================================
 
-// Selecci n de oscilador (usar XT si est s usando un cristal de 4 MHz)
-#pragma config FOSC = XT        // Oscillator Selection bits (XT oscillator)
+// Selección de oscilador: XT es para cristales de hasta 4 MHz; con 8 MHz se usa HS
+#pragma config FOSC = HS        // Oscillator Selection bits (HS oscillator: cristal de 8 MHz)
 #pragma config WDTE = OFF       // Watchdog Timer Enable bit (WDT disabled)
 #pragma config PWRTE = OFF      // Power-up Timer Enable bit (PWRT disabled)
 #pragma config BOREN = ON       // Brown-out Reset Enable bit (enabled)

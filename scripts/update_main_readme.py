@@ -137,8 +137,17 @@ def extract_item_metadata(readme_path: Path, text: str = "") -> tuple[str, int |
         label = normalize_item_label(match.group(1))
         return label, int(match.group(2))
 
+    # Unnumbered work, e.g. a header that reads "Proyecto final".
+    final_match = re.search(
+        r"\b(pr[aá]ctica|practica|proyecto|project)\s+final\b",
+        header_text,
+        flags=re.IGNORECASE,
+    )
+    if final_match:
+        return f"{normalize_item_label(final_match.group(1))} final", None
+
     title = extract_title(readme_path, text) if text else humanize_folder_name(readme_path)
-    label = "Proyecto" if re.search(r"\bproyecto\b", title, flags=re.IGNORECASE) else "Práctica"
+    label = "Proyecto" if re.search(r"\bproyectos?\b", f"{title} {rel}", flags=re.IGNORECASE) else "Práctica"
     number_match = re.search(r"(?:^|/)(\d+)(?:[^0-9]|$)", rel)
     number = int(number_match.group(1)) if number_match else None
     return label, number
@@ -146,7 +155,8 @@ def extract_item_metadata(readme_path: Path, text: str = "") -> tuple[str, int |
 
 def format_item_title(readme_path: Path, title: str, text: str) -> str:
     label, number = extract_item_metadata(readme_path, text)
-    title = clean_description_text(title)
+    # Course words are only removed from summaries, not from titles: a title such as
+    # "Comunicación entre microprocesadores" needs them.
     title = re.sub(
         r"\b(pr[aá]ctica|practica|proyecto|project)\s*#?\s*\d+\b",
         "",
@@ -172,7 +182,7 @@ def should_skip_description_line(cleaned_line: str, title: str) -> bool:
     if cleaned_lower in {word.lower() for word in SUBJECT_WORDS}:
         return True
     if re.fullmatch(
-        r"(pr[aá]ctica|practica|proyecto|project)\s*#?\s*\d+",
+        r"(pr[aá]ctica|practica|proyecto|project)\s*(#?\s*\d+|final)",
         cleaned_lower,
         flags=re.IGNORECASE,
     ):
@@ -231,8 +241,9 @@ def extract_tags(text: str) -> str:
 
 
 def item_sort_key(path: Path) -> tuple[int, int, str]:
-    label, number = extract_item_metadata(path)
-    type_order = 1 if label == "Proyecto" else 0
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    label, number = extract_item_metadata(path, text)
+    type_order = 1 if label.startswith("Proyecto") else 0
     return type_order, number if number is not None else 10_000, path.relative_to(ROOT).as_posix().lower()
 
 
@@ -305,11 +316,11 @@ El índice principal se actualiza automáticamente con GitHub Actions.
 ## Estructura sugerida para cada trabajo
 
 ```text
-Practica-XX-Nombre/
-├── README.md
-├── src/
-├── proteus/
-└── docs/
+practicas/NN-nombre-corto.X/
+├── README.md        # título, "Práctica #N", objetivo, materiales y resultados
+├── main.c
+├── Makefile
+└── nbproject/       # configurations.xml y project.xml
 ```
 
 ## Herramientas

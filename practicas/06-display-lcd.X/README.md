@@ -5,7 +5,7 @@
 </div>
 
 ## Objetivo Principal
-Diseñar, programar e implementar el control de un display LCD de 18x2 utilizando el microcontrolador PIC16F887. A través de este proyecto, se busca dominar la manipulación de pantallas para mostrar mensajes estáticos y dinámicos, crear caracteres especiales en la memoria del dispositivo y gestionar interrupciones mediante botones externos para alternar mensajes.
+Diseñar, programar e implementar el control de un display LCD de 16x2 utilizando el microcontrolador PIC16F887. A través de este proyecto, se busca dominar la manipulación de pantallas para mostrar mensajes estáticos y dinámicos, crear caracteres especiales en la memoria del dispositivo y gestionar interrupciones mediante botones externos para alternar mensajes.
 
 ---
 

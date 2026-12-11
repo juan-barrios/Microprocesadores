@@ -1,7 +1,7 @@
 <div align="center" style="background-color: #1e1e1e; padding: 20px; border-radius: 8px; border: 1px solid #333;">
-  <kbd> Microcrontoladores</kbd>
+  <kbd>Microprocesadores</kbd>
   <h1 style="color: #00ff66; font-family: monospace; margin-top: 10px;">MATRIZ LED 8x8</h1>
-  <p style="color: #888; font-family: monospace;">Practica #2 </p>
+  <p style="color: #888; font-family: monospace;">Práctica #2</p>
 </div>
 
 ## Objetivo Principal
