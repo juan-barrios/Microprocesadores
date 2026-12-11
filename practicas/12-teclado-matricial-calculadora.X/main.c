@@ -31,7 +31,7 @@
 // Funcion para configurar el teclado
 void Teclado_Init(void)
 {
-    // Desactivar entradas analógicas --> La lectura es digital
+    // Desactivar entradas analÃ³gicas --> La lectura es digital
     ANSEL = 0x00;
     ANSELH = 0x00;
 
@@ -149,7 +149,7 @@ void main(void)
 
         if (tecla != '\0')
         {
-            // Solo escribir si todavía hay espacio en la LCD
+            // Solo escribir si todavÃ­a hay espacio en la LCD
             if (fila < 2)
             {
                 LCD_Set_Cursor(fila, columna);
@@ -157,7 +157,7 @@ void main(void)
 
                 columna++;
 
-                // Si llegamos al final de la primera línea
+                // Si llegamos al final de la primera lÃ­nea
                 if (columna >= 16)
                 {
                     columna = 0;

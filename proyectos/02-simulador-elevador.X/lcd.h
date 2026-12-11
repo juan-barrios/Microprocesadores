@@ -89,7 +89,7 @@ void LCD_Write ( unsigned char c );
 // [Internal use only] Outputs the data to the LCD Port
 void LCD_Out ( char a );
 
-// Carga un car·cter personalizado en la CGRAM (ubicaciones de 0 a 7)
+// Carga un car√°cter personalizado en la CGRAM (ubicaciones de 0 a 7)
 void LCD_Custom_Char(unsigned char loc, const unsigned char *bitmap);
 
 

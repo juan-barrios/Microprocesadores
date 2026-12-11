@@ -69,9 +69,9 @@ void Timer1_Init(void)
     TMR1L = 0x3C;
 
     TMR1IF = 0;   // Limpiar bandera de Timer1
-    TMR1IE = 1;   // Habilitar interrupción de Timer1
+    TMR1IE = 1;   // Habilitar interrupciÃ³n de Timer1
 
-    PEIE = 1;     // Habilitar interrupciones periféricas
+    PEIE = 1;     // Habilitar interrupciones perifÃ©ricas
     GIE = 1;      // Habilitar interrupciones globales
 }
 

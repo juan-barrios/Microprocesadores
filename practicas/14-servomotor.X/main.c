@@ -7,7 +7,7 @@
 //#define ACT2
 
 //=============================================================================
-// CONFIGURACI”N DE BITS DE CONFIGURACI”N
+// CONFIGURACI√ìN DE BITS DE CONFIGURACI√ìN
 //=============================================================================
 
 #pragma config FOSC = HS
@@ -32,7 +32,7 @@
 #define SERVO_MIN_US      600    // Pulso para 0 grados
 #define SERVO_MAX_US      3000    // Pulso para 180 grados
 #define SERVO_PERIOD_US   20000   // Periodo completo del servo: 20 ms
-#define SERVO_STEP_DEG    1       // Incremento de ·ngulo por ciclo
+#define SERVO_STEP_DEG    1       // Incremento de √°ngulo por ciclo
 
 #ifdef ACT1
 //=============================================================================
@@ -58,7 +58,7 @@ unsigned int Servo_Angle_To_Pulse(unsigned char angle);
 void Servo_Update_Angle(void);
 
 //=============================================================================
-// FUNCI”N PRINCIPAL
+// FUNCI√ìN PRINCIPAL
 //=============================================================================
 
 void main(void)
@@ -68,18 +68,18 @@ void main(void)
 
     while (1)
     {
-        // No se necesita interacciÛn externa.
-        // El movimiento del servo ocurre autom·ticamente dentro de la ISR.
+        // No se necesita interacci√≥n externa.
+        // El movimiento del servo ocurre autom√°ticamente dentro de la ISR.
     }
 }
 
 //=============================================================================
-// INICIALIZACI”N GENERAL
+// INICIALIZACI√ìN GENERAL
 //=============================================================================
 
 void System_Init(void)
 {
-    // Desactivar entradas analÛgicas para trabajar con pines digitales
+    // Desactivar entradas anal√≥gicas para trabajar con pines digitales
     ANSEL = 0x00;
     ANSELH = 0x00;
 
@@ -89,7 +89,7 @@ void System_Init(void)
 }
 
 //=============================================================================
-// INICIALIZACI”N DEL SERVO CON TIMER1
+// INICIALIZACI√ìN DEL SERVO CON TIMER1
 //=============================================================================
 
 void Servo_Init(void)
@@ -112,9 +112,9 @@ void Servo_Init(void)
     T1CONbits.T1OSCEN = 0;    // Oscilador externo de Timer1 apagado
 
     PIR1bits.TMR1IF = 0;      // Limpiar bandera de Timer1
-    PIE1bits.TMR1IE = 1;      // Habilitar interrupciÛn de Timer1
+    PIE1bits.TMR1IE = 1;      // Habilitar interrupci√≥n de Timer1
 
-    INTCONbits.PEIE = 1;      // Habilitar interrupciones perifÈricas
+    INTCONbits.PEIE = 1;      // Habilitar interrupciones perif√©ricas
     INTCONbits.GIE = 1;       // Habilitar interrupciones globales
 
     // Iniciar primer pulso en alto
@@ -149,7 +149,7 @@ void Timer1_Load_Us(unsigned int time_us)
 }
 
 //=============================================================================
-// CONVERTIR ¡NGULO A ANCHO DE PULSO
+// CONVERTIR √ÅNGULO A ANCHO DE PULSO
 //=============================================================================
 
 unsigned int Servo_Angle_To_Pulse(unsigned char angle)
@@ -168,7 +168,7 @@ unsigned int Servo_Angle_To_Pulse(unsigned char angle)
 }
 
 //=============================================================================
-// ACTUALIZAR ¡NGULO AUTOM¡TICAMENTE
+// ACTUALIZAR √ÅNGULO AUTOM√ÅTICAMENTE
 //=============================================================================
 
 void Servo_Update_Angle(void)
@@ -202,7 +202,7 @@ void Servo_Update_Angle(void)
 }
 
 //=============================================================================
-// INTERRUPCI”N
+// INTERRUPCI√ìN
 //=============================================================================
 
 void __interrupt() ISR(void)
@@ -213,23 +213,23 @@ void __interrupt() ISR(void)
 
         if (servo_phase_high)
         {
-            // TerminÛ la parte alta del pulso
+            // Termin√≥ la parte alta del pulso
             SERVO_PIN = 0;
             servo_phase_high = 0;
 
             // Esperar el resto del periodo de 20 ms
             Timer1_Load_Us(SERVO_PERIOD_US - servo_pulse_us);
 
-            // Actualizar el ·ngulo para el siguiente pulso
+            // Actualizar el √°ngulo para el siguiente pulso
             Servo_Update_Angle();
         }
         else
         {
-            // TerminÛ la parte baja, inicia nuevo pulso
+            // Termin√≥ la parte baja, inicia nuevo pulso
             SERVO_PIN = 1;
             servo_phase_high = 1;
 
-            // Mantener alto seg˙n el ·ngulo actual
+            // Mantener alto seg√∫n el √°ngulo actual
             Timer1_Load_Us(servo_pulse_us);
         }
     }
@@ -273,14 +273,14 @@ void main(void)
 
     while (1)
     {
-        // Leer potenciÛmetro en AN0
+        // Leer potenci√≥metro en AN0
         adc_value = ADC_Read_AN0();
 
         // Convertir ADC 0-1023 a pulso 1000-2000 us
         new_pulse = ADC_To_Servo_Pulse(adc_value);
 
         /*
-         * Como servo_pulse_us se usa dentro de la interrupciÛn,
+         * Como servo_pulse_us se usa dentro de la interrupci√≥n,
          * conviene actualizarla con interrupciones deshabilitadas
          * para evitar que se lea a medias.
          */
@@ -288,13 +288,13 @@ void main(void)
         servo_pulse_us = new_pulse;
         INTCONbits.GIE = 1;
 
-        // PequeÒa pausa para evitar cambios demasiado bruscos
+        // Peque√±a pausa para evitar cambios demasiado bruscos
         __delay_ms(20);
     }
 }
 
 //=============================================================================
-// INICIALIZACI”N GENERAL
+// INICIALIZACI√ìN GENERAL
 //=============================================================================
 
 void System_Init(void)
@@ -306,10 +306,10 @@ void System_Init(void)
     TRISC = 0x00;   // PORTC como salida
 
     /*
-     * ANSEL controla quÈ pines ser·n analÛgicos.
+     * ANSEL controla qu√© pines ser√°n anal√≥gicos.
      * ANS0 = 1 porque usaremos AN0.
      */
-    ANSEL = 0x01;   // AN0 analÛgico, los dem·s digitales
+    ANSEL = 0x01;   // AN0 anal√≥gico, los dem√°s digitales
     ANSELH = 0x00;  // AN8-AN13 digitales
 }
 
@@ -352,10 +352,10 @@ unsigned int ADC_Read_AN0(void)
 {
     unsigned int result;
 
-    // Tiempo de adquisiciÛn
+    // Tiempo de adquisici√≥n
     __delay_us(20);
 
-    // Iniciar conversiÛn
+    // Iniciar conversi√≥n
     ADCON0bits.GO_nDONE = 1;
 
     // Esperar a que termine
@@ -396,7 +396,7 @@ void Servo_Init(void)
     INTCONbits.PEIE = 1;
     INTCONbits.GIE = 1;
 
-    // Iniciar seÒal del servo
+    // Iniciar se√±al del servo
     SERVO_PIN = 1;
     servo_phase_high = 1;
     Timer1_Load_Us(servo_pulse_us);
@@ -437,7 +437,7 @@ unsigned int ADC_To_Servo_Pulse(unsigned int adc_value)
 }
 
 //=============================================================================
-// INTERRUPCI”N
+// INTERRUPCI√ìN
 //=============================================================================
 
 void __interrupt() ISR(void)
@@ -461,7 +461,7 @@ void __interrupt() ISR(void)
             SERVO_PIN = 1;
             servo_phase_high = 1;
 
-            // Pulso seg˙n posiciÛn del potenciÛmetro
+            // Pulso seg√∫n posici√≥n del potenci√≥metro
             Timer1_Load_Us(servo_pulse_us);
         }
     }

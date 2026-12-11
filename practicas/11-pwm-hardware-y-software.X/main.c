@@ -129,10 +129,10 @@ void main(void)
 
     while (1)
     {
-        valor_adc = ADC_Read();       // Lee potenciómetro: 0 a 1023
+        valor_adc = ADC_Read();       // Lee potenciÃ³metro: 0 a 1023
         PWM1_SetDuty(valor_adc);      // Actualiza brillo del LED
 
-        __delay_ms(5);                // Pequeña pausa para estabilidad
+        __delay_ms(5);                // PequeÃ±a pausa para estabilidad
     }
 }
 #endif
@@ -209,8 +209,8 @@ void main(void)
 
     while (1)
     {
-        adc_pot1 = ADC_Read(0);     // Potenciómetro 1 en AN0
-        adc_pot2 = ADC_Read(1);     // Potenciómetro 2 en AN1
+        adc_pot1 = ADC_Read(0);     // PotenciÃ³metro 1 en AN0
+        adc_pot2 = ADC_Read(1);     // PotenciÃ³metro 2 en AN1
 
         // LED 1: PWM hardware de 10 bits, valor 0 a 1023
         PWM1_SetDuty(adc_pot1);

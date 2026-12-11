@@ -54,7 +54,7 @@ void main(void){
 
 
 #ifdef ACT1
-// DefiniciÛn de los arreglos de bytes (Bitmaps)
+// Definici√≥n de los arreglos de bytes (Bitmaps)
 const unsigned char youtube_logo[8] = {
     0x1F, // 1 1 1 1 1
     0x1B, // 1 1 0 1 1
@@ -126,7 +126,7 @@ void main(void){
                 LCD_putrs(" Microprocesadores ");
 
                 LCD_Set_Cursor(1,7); // Fila 3 (2), columna 0
-                LCD_putc(0); // Imprime el car·cter personalizado 0 (Logo YT)
+                LCD_putc(0); // Imprime el car√°cter personalizado 0 (Logo YT)
                 LCD_putrs(" YouTube");
             
             }else{ // Segundo texto
@@ -134,7 +134,7 @@ void main(void){
                 LCD_putrs(" Verano ");
 
                 LCD_Set_Cursor(1,7); // Fila 2 (3), columna 0
-                LCD_putc(1); // Imprime el car·cter personalizado 1 (Logo MLBB)
+                LCD_putc(1); // Imprime el car√°cter personalizado 1 (Logo MLBB)
                 LCD_putrs(" MLBB");
             } 
         }

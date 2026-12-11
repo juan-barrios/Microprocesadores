@@ -7,7 +7,7 @@
 #define ACT2
 
 //=============================================================================
-// CONFIGURACIÓN DE BITS DE CONFIGURACIÓN
+// CONFIGURACIÃ“N DE BITS DE CONFIGURACIÃ“N
 //=============================================================================
 
 #pragma config FOSC = HS
@@ -27,7 +27,7 @@
 
 #ifdef ACT1
 
-// Con PR2 = 249, el máximo conteo útil del PWM es:
+// Con PR2 = 249, el mÃ¡ximo conteo Ãºtil del PWM es:
 // 4 * (PR2 + 1) = 4 * 250 = 1000
 #define PWM_MAX_DUTY 1000u
 
@@ -37,14 +37,14 @@
 
 void ADC_Init(void)
 {
-    // RA0/AN0 como entrada analógica
+    // RA0/AN0 como entrada analÃ³gica
     TRISAbits.TRISA0 = 1;
 
-    // AN0 analógico, los demás digitales
+    // AN0 analÃ³gico, los demÃ¡s digitales
     ANSEL = 0x01;
     ANSELH = 0x00;
 
-    // Justificación a la derecha, referencias VDD y VSS
+    // JustificaciÃ³n a la derecha, referencias VDD y VSS
     ADCON1 = 0x80;
 
     // ADC encendido, canal AN0, reloj Fosc/32
@@ -62,13 +62,13 @@ unsigned int ADC_Read(unsigned char channel)
     ADCON0 &= 0xC3;                    // Limpia bits CHS3:CHS0
     ADCON0 |= ((channel & 0x0F) << 2); // Coloca canal
 
-    // Tiempo de adquisición
+    // Tiempo de adquisiciÃ³n
     __delay_us(25);
 
-    // Iniciar conversión
+    // Iniciar conversiÃ³n
     ADCON0 |= 0x02;
 
-    // Esperar a que termine la conversión
+    // Esperar a que termine la conversiÃ³n
     while (ADCON0 & 0x02);
 
     // Resultado de 10 bits: ADRESH:ADRESL
@@ -107,7 +107,7 @@ void PWM1_SetDuty(unsigned int duty)
         duty = PWM_MAX_DUTY;
     }
 
-    // Los 8 bits más significativos van en CCPR1L
+    // Los 8 bits mÃ¡s significativos van en CCPR1L
     CCPR1L = (unsigned char)(duty >> 2);
 
     // Los 2 bits menos significativos van en DC1B1:DC1B0
@@ -145,14 +145,14 @@ void main(void)
 
     while (1)
     {
-        // Leer potenciómetro en AN0
+        // Leer potenciÃ³metro en AN0
         adc_value = ADC_Read(0);
 
         // Convertir ADC 0-1023 a PWM 0-1000
         duty = (unsigned int)(((unsigned long)adc_value * PWM_MAX_DUTY) / 1023UL);
 
         // Opcional: zona muerta para apagar completamente el motor
-        // cuando el potenciómetro está casi en cero.
+        // cuando el potenciÃ³metro estÃ¡ casi en cero.
         if (adc_value < 10)
         {
             duty = 0;
@@ -178,10 +178,10 @@ void main(void)
 // Fpwm = 8 MHz / [4 * (249 + 1) * 4] = 2 kHz
 #define PWM_MAX_DUTY 1000u
 
-// Zona muerta para apagar motor cuando el pot está casi en cero
+// Zona muerta para apagar motor cuando el pot estÃ¡ casi en cero
 #define ADC_DEADZONE 20u
 
-// Duty mínimo para ayudar al motor a arrancar.
+// Duty mÃ­nimo para ayudar al motor a arrancar.
 // Puedes bajarlo o quitarlo si tu motor arranca bien desde duty bajo.
 #define MIN_DUTY_RUN 250u
 
@@ -196,14 +196,14 @@ volatile unsigned char motor_direction = 0;
 // motor_direction = 1 -> reversa
 
 //=============================================================================
-// INTERRUPCIÓN EXTERNA RB0/INT
+// INTERRUPCIÃ“N EXTERNA RB0/INT
 //=============================================================================
 
 void __interrupt() ISR(void)
 {
     if (INTCONbits.INTF)
     {
-        INTCONbits.INTF = 0;   // Limpiar bandera de interrupción
+        INTCONbits.INTF = 0;   // Limpiar bandera de interrupciÃ³n
         INTCONbits.INTE = 0;   // Deshabilitar INT temporalmente por rebote
         direction_event = 1;   // Avisar al main que hubo cambio
     }
@@ -218,11 +218,11 @@ void ADC_Init(void)
     // RA0/AN0 como entrada
     TRISAbits.TRISA0 = 1;
 
-    // AN0 analógico, todos los demás digitales
+    // AN0 analÃ³gico, todos los demÃ¡s digitales
     ANSEL = 0x01;
     ANSELH = 0x00;
 
-    // Justificación derecha, referencias VDD y VSS
+    // JustificaciÃ³n derecha, referencias VDD y VSS
     ADCON1 = 0x80;
 
     // ADC encendido, canal AN0, reloj Fosc/32
@@ -233,14 +233,14 @@ void ADC_Init(void)
 
 unsigned int ADC_Read(unsigned char channel)
 {
-    ADCON0 &= 0xC3;                    // Limpiar selección de canal
+    ADCON0 &= 0xC3;                    // Limpiar selecciÃ³n de canal
     ADCON0 |= ((channel & 0x0F) << 2); // Seleccionar canal
 
-    __delay_us(25);                    // Tiempo de adquisición
+    __delay_us(25);                    // Tiempo de adquisiciÃ³n
 
-    ADCON0 |= 0x02;                    // Iniciar conversión
+    ADCON0 |= 0x02;                    // Iniciar conversiÃ³n
 
-    while (ADCON0 & 0x02);             // Esperar fin de conversión
+    while (ADCON0 & 0x02);             // Esperar fin de conversiÃ³n
 
     return ((unsigned int)ADRESH << 8) | ADRESL;
 }
@@ -298,7 +298,7 @@ void Motor_Stop(void)
 
 void Motor_SetDirection(unsigned char direction)
 {
-    // Pequeña pausa antes de invertir dirección.
+    // PequeÃ±a pausa antes de invertir direcciÃ³n.
     // Esto evita cambiar de sentido bruscamente con el motor energizado.
     Motor_Stop();
     __delay_ms(100);
@@ -318,7 +318,7 @@ void Motor_SetDirection(unsigned char direction)
 }
 
 //=============================================================================
-// INTERRUPCIÓN EXTERNA RB0
+// INTERRUPCIÃ“N EXTERNA RB0
 //=============================================================================
 
 void External_INT_Init(void)
@@ -330,11 +330,11 @@ void External_INT_Init(void)
     OPTION_REGbits.nRBPU = 0;  // Pull-ups globales PORTB habilitados
     WPUB = 0x01;               // Pull-up solo en RB0
 
-    // Interrupción externa en flanco de bajada
-    // Como el botón va a GND, al presionarlo pasa de 1 a 0
+    // InterrupciÃ³n externa en flanco de bajada
+    // Como el botÃ³n va a GND, al presionarlo pasa de 1 a 0
     OPTION_REGbits.INTEDG = 0;
 
-    // Limpiar bandera y habilitar interrupción externa
+    // Limpiar bandera y habilitar interrupciÃ³n externa
     INTCONbits.INTF = 0;
     INTCONbits.INTE = 1;
 
@@ -343,7 +343,7 @@ void External_INT_Init(void)
 }
 
 //=============================================================================
-// INICIALIZACIÓN GENERAL
+// INICIALIZACIÃ“N GENERAL
 //=============================================================================
 
 void System_Init(void)
@@ -384,7 +384,7 @@ void main(void)
 
     while (1)
     {
-        // Si el botón generó interrupción, cambiar dirección
+        // Si el botÃ³n generÃ³ interrupciÃ³n, cambiar direcciÃ³n
         if (direction_event)
         {
             __delay_ms(40); // Antirrebote
@@ -394,7 +394,7 @@ void main(void)
                 motor_direction = !motor_direction;
                 Motor_SetDirection(motor_direction);
 
-                // Esperar a que se suelte el botón
+                // Esperar a que se suelte el botÃ³n
                 while (PORTBbits.RB0 == 0);
                 __delay_ms(40);
             }
@@ -404,13 +404,13 @@ void main(void)
             INTCONbits.INTE = 1;
         }
 
-        // Leer potenciómetro
+        // Leer potenciÃ³metro
         adc_value = ADC_Read(0);
 
         // Convertir ADC 0-1023 a PWM 0-1000
         duty = (unsigned int)(((unsigned long)adc_value * PWM_MAX_DUTY) / 1023UL);
 
-        // Zona muerta y duty mínimo de arranque
+        // Zona muerta y duty mÃ­nimo de arranque
         if (adc_value < ADC_DEADZONE)
         {
             duty = 0;

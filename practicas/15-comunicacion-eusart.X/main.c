@@ -28,14 +28,14 @@
 void GPIO_Init(void)
 {
     /*
-     * Desactivar entradas anal骻icas.
-     * RB0 tambi閚 puede funcionar como AN12, por eso es importante ANSELH = 0.
+     * Desactivar entradas anal贸gicas.
+     * RB0 tambi茅n puede funcionar como AN12, por eso es importante ANSELH = 0.
      */
     ANSEL = 0x00;
     ANSELH = 0x00;
 
     /*
-     * RB0 como entrada para bot髇.
+     * RB0 como entrada para bot贸n.
      */
     TRISBbits.TRISB0 = 1;
 
@@ -73,7 +73,7 @@ void main(void)
                 if (currentButtonState == 0)
                 {
                     /*
-                     * Bot髇 presionado.
+                     * Bot贸n presionado.
                      * Manda comando para encender LED.
                      */
                     EUSART_WriteByte(UART_LED_ON);
@@ -81,7 +81,7 @@ void main(void)
                 else
                 {
                     /*
-                     * Bot髇 soltado.
+                     * Bot贸n soltado.
                      * Manda comando para apagar LED.
                      */
                     EUSART_WriteByte(UART_LED_OFF);
@@ -99,7 +99,7 @@ void main(void)
 void GPIO_Init(void)
 {
     /*
-     * Desactivar entradas anal骻icas.
+     * Desactivar entradas anal贸gicas.
      */
     ANSEL = 0x00;
     ANSELH = 0x00;

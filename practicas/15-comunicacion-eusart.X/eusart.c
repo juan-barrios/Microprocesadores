@@ -11,14 +11,14 @@ void EUSART_Init(void)
     TRISCbits.TRISC7 = 1;   // RX como entrada
 
     /*
-     * Limpiar registros principales del módulo EUSART
+     * Limpiar registros principales del mÃ³dulo EUSART
      */
     TXSTA = 0x00;
     RCSTA = 0x00;
     BAUDCTL = 0x00;
 
     /*
-     * Configuración UART:
+     * ConfiguraciÃ³n UART:
      * FOSC = 8 MHz
      * Baud rate = 9600
      * BRG16 = 1
@@ -32,20 +32,20 @@ void EUSART_Init(void)
     SPBRG  = 0xCF;
 
     /*
-     * Modo asíncrono de alta velocidad
+     * Modo asÃ­ncrono de alta velocidad
      */
-    TXSTAbits.SYNC = 0;     // 0 = modo asíncrono
+    TXSTAbits.SYNC = 0;     // 0 = modo asÃ­ncrono
     TXSTAbits.BRGH = 1;     // 1 = alta velocidad
 
     /*
-     * Habilitar puerto serial, transmisión y recepción
+     * Habilitar puerto serial, transmisiÃ³n y recepciÃ³n
      */
     RCSTAbits.SPEN = 1;     // Habilita EUSART y usa RC6/RC7
-    TXSTAbits.TXEN = 1;     // Habilita transmisión
-    RCSTAbits.CREN = 1;     // Habilita recepción continua
+    TXSTAbits.TXEN = 1;     // Habilita transmisiÃ³n
+    RCSTAbits.CREN = 1;     // Habilita recepciÃ³n continua
 
     /*
-     * No usamos interrupciones en esta versión
+     * No usamos interrupciones en esta versiÃ³n
      */
     PIE1bits.RCIE = 0;
     PIE1bits.TXIE = 0;
@@ -55,7 +55,7 @@ void EUSART_Init(void)
 
 void EUSART_WriteByte(uint8_t data)
 {
-    while (!PIR1bits.TXIF); // Espera a que TXREG esté vacío
+    while (!PIR1bits.TXIF); // Espera a que TXREG estÃ© vacÃ­o
     TXREG = data;
 }
 
@@ -115,7 +115,7 @@ void EUSART_HandleErrors(void)
 {
     /*
      * OERR = Overrun Error
-     * Si ocurre, se debe reiniciar la recepción continua.
+     * Si ocurre, se debe reiniciar la recepciÃ³n continua.
      */
     if (RCSTAbits.OERR)
     {

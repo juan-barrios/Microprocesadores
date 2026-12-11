@@ -151,8 +151,8 @@ void LCD_putrs ( const char *a ) {
 void LCD_Custom_Char(unsigned char loc, const unsigned char *bitmap) {
     unsigned char i;
     if(loc < 8) {
-        // La dirección base de la CGRAM empieza en 0x40
-        // Cada carácter ocupa 8 bytes de memoria
+        // La direcciÃ³n base de la CGRAM empieza en 0x40
+        // Cada carÃ¡cter ocupa 8 bytes de memoria
         LCD_Cmd(0x40 + (loc * 8)); 
         
         for(i = 0; i < 8; i++) {
@@ -170,7 +170,7 @@ void LCD_Custom_Char(unsigned char loc, const unsigned char *bitmap) {
             *(lcd.PORT) &= ~(1 << lcd.EN);
         }
     }
-    // Regresar el LCD al modo de visualización normal (DDRAM)
+    // Regresar el LCD al modo de visualizaciÃ³n normal (DDRAM)
     LCD_Cmd(0x80); 
 }
 

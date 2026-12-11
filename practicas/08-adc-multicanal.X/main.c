@@ -144,7 +144,7 @@ char changeScreen(char pantalla){
 void show(char channel, char op){
     char buffer[15];
     
-    // Mostramos qué entrada estamos leyendo (1 o 2) en la esquina superior derecha
+    // Mostramos quÃ© entrada estamos leyendo (1 o 2) en la esquina superior derecha
     LCD_Set_Cursor(0, 10);
     if(channel == 0) LCD_putrs(" (IN1)");
     else LCD_putrs(" (IN2)");
@@ -211,7 +211,7 @@ void main(void){
             __delay_ms(20); // Para evitar rebotes de los botones
             if(PORTBbits.RB1 == 0){
                 pantalla = changeScreen(pantalla);
-                while(PORTBbits.RB1 == 0); // Esperar a que se suelte el botón
+                while(PORTBbits.RB1 == 0); // Esperar a que se suelte el botÃ³n
             }
         }
         

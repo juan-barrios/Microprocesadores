@@ -129,7 +129,7 @@ unsigned char currentFloor = 1;
 unsigned char targetFloor = 1;
 unsigned char requestedFloor = 1;
 
-// Índices 1 a 6. La posición 0 no se usa --> Para los pisos
+// Ãndices 1 a 6. La posiciÃ³n 0 no se usa --> Para los pisos
 unsigned char floorRequests[NUM_FLOORS + 1] = {0};
 
 unsigned char stateTickCounter = 0;
@@ -270,7 +270,7 @@ void StateMachine_Update(Event_t event)
 
 void setup(void)
 {
-    // Desactivar entradas analógicas
+    // Desactivar entradas analÃ³gicas
     ANSEL = 0x00;
     ANSELH = 0x00;
 
@@ -329,7 +329,7 @@ void Timer1_Init(void)
 
     T1CONbits.T1OSCEN = 0;
 
-    // Precarga para interrupción cada 100 ms
+    // Precarga para interrupciÃ³n cada 100 ms
     TMR1H = TMR1_PRELOAD_H;
     TMR1L = TMR1_PRELOAD_L;
 
@@ -461,7 +461,7 @@ unsigned char SelectNextFloor(void)
         }
     }
 
-    // Después, pisos inferiores
+    // DespuÃ©s, pisos inferiores
     for(floor = currentFloor; floor > 1; floor--)
     {
         if(floorRequests[floor - 1])
@@ -528,7 +528,7 @@ void Outputs_Update(void)
 
     LCD_Clear();
 
-    // Primera línea
+    // Primera lÃ­nea
     LCD_Set_Cursor(0, 1);
     LCD_putrs("Piso:");
     LCD_putc(currentFloor + '0');
@@ -544,7 +544,7 @@ void Outputs_Update(void)
         LCD_putc(targetFloor + '0');
     }
 
-    // Segunda línea
+    // Segunda lÃ­nea
     LCD_Set_Cursor(1, 1);
 
     switch(currentState)
