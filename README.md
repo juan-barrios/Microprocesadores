@@ -22,6 +22,7 @@
 
 ## Contenido
 
+- [En funcionamiento](#en-funcionamiento)
 - [Proyecto destacado: simulador de elevador](#proyecto-destacado-simulador-de-elevador)
 - [Qué demuestra cada trabajo](#qué-demuestra-cada-trabajo)
 - [Aspectos técnicos destacados](#aspectos-técnicos-destacados)
@@ -32,6 +33,47 @@
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Índice automático con GitHub Actions](#índice-automático-con-github-actions)
 
+## En funcionamiento
+
+Algunas de las prácticas y proyectos en funcionamiento. El README de cada trabajo tiene más capturas de Proteus, fotos del armado y animaciones.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/69f6201c-55f5-4e3b-8850-a72897ec1db1" alt="Personaje en un LCD 16x2 que se mueve con un joystick, cruza los bordes y salta al presionar un botón" height="300"><br>
+      <a href="proyectos/01-videojuego-joystick.X"><b>Videojuego con joystick</b></a><br>
+      <sub>ADC de dos canales, velocidad según la posición del joystick</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/8800e6ac-6984-4d57-827a-7902bc2cbcd0" alt="Calculadora en un LCD 16x2 que muestra una operación escrita con el teclado matricial y su resultado con dos decimales" height="300"><br>
+      <a href="practicas/12-teclado-matricial-calculadora.X"><b>Calculadora con teclado 4×4</b></a><br>
+      <sub>Escaneo de filas y columnas, resultado con dos decimales</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/45d36a7d-80c1-472a-8745-acc8b8512908" alt="Motor DC que cambia de velocidad con un potenciómetro e invierte su giro al presionar un botón" height="300"><br>
+      <a href="practicas/13-motor-dc-puente-h.X"><b>Motor DC con puente H</b></a><br>
+      <sub>Velocidad por PWM y cambio de sentido con un botón</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5eb48d91-3346-4129-91ae-f6bf353d5ca0" alt="Servomotor cuyo eje sigue en tiempo real el giro de un potenciómetro" width="260"><br>
+      <a href="practicas/14-servomotor.X"><b>Servomotor</b></a><br>
+      <sub>Pulsos generados con Timer1, ángulo controlado por potenciómetro</sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/64c40358-8773-4d52-8c5b-7c89ae03c43b" alt="Dos LEDs que cambian de brillo de forma independiente, uno con PWM por hardware y otro por software" width="260"><br>
+      <a href="practicas/11-pwm-hardware-y-software.X"><b>PWM por hardware y software</b></a><br>
+      <sub>CCP1 + Timer2 contra interrupciones de Timer1</sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5747922b-3a9c-4893-b9b2-df6767607993" alt="Dos PIC16F887 comunicados por EUSART: un botón en el emisor enciende un LED en el receptor" width="260"><br>
+      <a href="practicas/15-comunicacion-eusart.X"><b>Comunicación entre dos PIC</b></a><br>
+      <sub>EUSART a 9600 baudios, emisor y receptor</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Proyecto destacado: simulador de elevador
@@ -39,6 +81,10 @@
 📁 [`proyectos/02-simulador-elevador.X`](proyectos/02-simulador-elevador.X)
 
 Simula un elevador de **6 pisos**. El usuario pide pisos con un teclado matricial 4×4; el LCD muestra el piso actual, el piso objetivo y el estado (con flechas ↑ ↓ dibujadas como caracteres propios del LCD), y un LED por piso indica dónde está la cabina.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c51abb94-2463-4321-a420-dad0d53d1283" alt="Simulador de elevador funcionando: el LCD muestra piso actual, piso objetivo y estado mientras los LEDs indican el piso" width="480">
+</p>
 
 El programa está organizado como una **máquina de estados finitos dirigida por eventos**:
 
