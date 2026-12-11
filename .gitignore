@@ -1,0 +1,28 @@
+# MPLAB X: salida de compilación (se regenera al compilar)
+**/build/
+**/dist/
+**/debug/
+
+# MPLAB X: archivos locales de cada computadora
+**/nbproject/private/
+**/nbproject/Makefile-*
+**/nbproject/Package-*
+*.mk.bak
+
+# Proteus: respaldos y archivos temporales de simulación
+*.pdsbak
+*.pdsprj.*.workspace
+*.DSN.bak
+Last Loaded *.pdsbak
+Backup Of *.pdsprj
+
+# Python (script del índice)
+__pycache__/
+*.pyc
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
